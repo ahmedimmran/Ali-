@@ -1,48 +1,148 @@
 import streamlit as st
 import random
 
-# ------------------ WORD DATA ------------------
+# ------------------ WORD DATA WITH MEANINGS ------------------
 categories = {
-    "economics": ["inflation", "deflation", "recession", "demand", "supply", "scarcity",
-                  "equilibrium", "monopoly", "competition", "subsidy", "tariff", "trade",
-                  "gdp", "poverty", "wealth", "growth", "market", "currency", "export", "import"],
-
-    "banking": ["bank", "deposit", "withdrawal", "interest", "savings", "account",
-                "cheque", "credit", "debit", "loan", "mortgage", "balance",
-                "transaction", "cash", "vault", "branch", "finance", "payment"],
-
-    "investment": ["stock", "bond", "equity", "dividend", "portfolio", "capital",
-                   "profit", "loss", "return", "shares", "investor", "fund",
-                   "risk", "asset", "liability", "mutual", "venture", "trading"],
-
-    "business": ["revenue", "expense", "budget", "income", "salary", "wages",
-                 "taxation", "invoice", "audit", "profitability", "strategy", "startup",
-                 "enterprise", "commerce", "consumer", "producer", "branding", "management"],
-
-    "accounting": ["ledger", "journal", "balance", "creditor", "debtor", "invoice",
-                   "receipt", "assets", "equity", "capital", "depreciation", "amortization",
-                   "bookkeeping", "statement", "expense", "income", "cashflow", "payable"],
-
-    "financial_markets": ["nasdaq", "dowjones", "bull", "bear", "volatility", "liquidity",
-                          "broker", "exchange", "commodity", "futures", "options", "securities",
-                          "hedging", "speculation", "derivative", "marketcap", "valuation", "index"]
+    "economics": {
+        "inflation": "A general increase in prices and fall in purchasing value of money.",
+        "deflation": "A reduction in the general level of prices in an economy.",
+        "recession": "A period of temporary economic decline with falling GDP.",
+        "demand": "The desire of consumers to purchase goods and services.",
+        "supply": "The total amount of a product available for purchase.",
+        "scarcity": "Limited availability of a resource relative to demand.",
+        "equilibrium": "A state where supply and demand are balanced in a market.",
+        "monopoly": "When a single company controls an entire market.",
+        "competition": "Rivalry between companies selling similar products or services.",
+        "subsidy": "Financial assistance given by the government to support a business or sector.",
+        "tariff": "A tax imposed on imported goods and services.",
+        "trade": "The buying and selling of goods and services.",
+        "gdp": "Gross Domestic Product — total value of goods produced by a country.",
+        "poverty": "The state of being extremely poor and lacking basic necessities.",
+        "wealth": "An abundance of valuable resources or money.",
+        "growth": "An increase in the economic output of a country over time.",
+        "market": "A place or system where buyers and sellers exchange goods.",
+        "currency": "A system of money in use in a particular country.",
+        "export": "Goods or services sold to another country.",
+        "import": "Goods or services brought into a country from abroad."
+    },
+    "banking": {
+        "bank": "A financial institution that accepts deposits and gives loans.",
+        "deposit": "Money placed into a bank account for safekeeping.",
+        "withdrawal": "Taking money out of a bank account.",
+        "interest": "A fee paid for borrowing money, usually a percentage of the amount.",
+        "savings": "Money set aside and not spent, often kept in a bank.",
+        "account": "A record of financial transactions held at a bank.",
+        "cheque": "A written order directing a bank to pay a specific amount.",
+        "credit": "Borrowing capacity or money lent by a bank.",
+        "debit": "Money taken directly from a bank account.",
+        "loan": "Money borrowed that must be repaid with interest.",
+        "mortgage": "A loan used specifically to buy property or real estate.",
+        "balance": "The amount of money in a bank account at a given time.",
+        "transaction": "An instance of buying or selling; a banking activity.",
+        "cash": "Physical money in the form of coins or banknotes.",
+        "vault": "A secure room in a bank for storing money and valuables.",
+        "branch": "A local office or outlet of a bank.",
+        "finance": "The management of money and investments.",
+        "payment": "The action of paying money owed for goods or services."
+    },
+    "investment": {
+        "stock": "A share in the ownership of a company.",
+        "bond": "A fixed income instrument — a loan made to a borrower (company or govt).",
+        "equity": "Ownership interest in a company represented by shares.",
+        "dividend": "A portion of company profits paid to shareholders.",
+        "portfolio": "A collection of financial investments like stocks and bonds.",
+        "capital": "Wealth in the form of money or assets used to generate more wealth.",
+        "profit": "Financial gain after all costs and expenses are subtracted.",
+        "loss": "When expenses exceed revenue in a financial period.",
+        "return": "The gain or loss made on an investment.",
+        "shares": "Units of ownership in a company.",
+        "investor": "A person who puts money into financial schemes expecting a profit.",
+        "fund": "A pool of money collected from many investors.",
+        "risk": "The possibility of losing money on an investment.",
+        "asset": "Something valuable owned by a person or company.",
+        "liability": "A financial obligation or debt owed by a company.",
+        "mutual": "A type of investment fund pooled from many investors.",
+        "venture": "A risky business project undertaken hoping for profit.",
+        "trading": "Buying and selling of financial instruments regularly."
+    },
+    "business": {
+        "revenue": "Total income generated by a business from its operations.",
+        "expense": "Money spent by a business to operate and generate revenue.",
+        "budget": "An estimate of income and spending for a set period.",
+        "income": "Money received regularly from work or investments.",
+        "salary": "A fixed regular payment for employment, usually monthly.",
+        "wages": "Payment for work, usually calculated hourly or daily.",
+        "taxation": "The system of collecting taxes by the government.",
+        "invoice": "A bill sent by a seller to a buyer listing goods and their cost.",
+        "audit": "An official financial examination of accounts.",
+        "profitability": "The degree to which a business generates profit.",
+        "strategy": "A plan of action designed to achieve a business goal.",
+        "startup": "A newly established business, often in the tech sector.",
+        "enterprise": "A business or company, especially a large one.",
+        "commerce": "The activity of buying and selling goods and services.",
+        "consumer": "A person who buys and uses goods or services.",
+        "producer": "A person or company that makes goods for sale.",
+        "branding": "Promoting a product with a distinct name, design, or identity.",
+        "management": "The process of organizing and controlling a business."
+    },
+    "accounting": {
+        "ledger": "A book or computer file used to record financial transactions.",
+        "journal": "A chronological record of all financial transactions.",
+        "balance": "The amount remaining after debits and credits are accounted for.",
+        "creditor": "A person or company to whom money is owed.",
+        "debtor": "A person or company that owes money to another.",
+        "invoice": "A document listing goods sold and amount owed.",
+        "receipt": "A document confirming payment has been made.",
+        "assets": "Resources owned by a company that have economic value.",
+        "equity": "The owner's claim on the company's assets after liabilities.",
+        "capital": "Money invested in a business by its owners.",
+        "depreciation": "A reduction in the value of an asset over time.",
+        "amortization": "Gradual reduction of a debt through scheduled payments.",
+        "bookkeeping": "Recording all financial transactions of a business.",
+        "statement": "A formal document summarizing financial activity.",
+        "expense": "Costs incurred by a business during operations.",
+        "income": "Revenue minus expenses; the profit of a business.",
+        "cashflow": "The movement of money into and out of a business.",
+        "payable": "Money owed by a business to suppliers or creditors."
+    },
+    "financial_markets": {
+        "nasdaq": "A US stock exchange known for tech company listings.",
+        "dowjones": "A stock index tracking 30 major US publicly traded companies.",
+        "bull": "A market condition where prices are rising or expected to rise.",
+        "bear": "A market condition where prices are falling or expected to fall.",
+        "volatility": "The degree of variation in a trading price over time.",
+        "liquidity": "How easily an asset can be converted into cash.",
+        "broker": "A person or firm that arranges transactions between buyers and sellers.",
+        "exchange": "A marketplace where securities, commodities, or currencies are traded.",
+        "commodity": "A raw material or primary product that can be bought and sold.",
+        "futures": "Contracts to buy or sell assets at a future date and set price.",
+        "options": "Contracts giving the right to buy or sell an asset at a set price.",
+        "securities": "Financial instruments like stocks and bonds that hold value.",
+        "hedging": "Reducing risk by making offsetting investments.",
+        "speculation": "Investing in risky assets hoping for large gains.",
+        "derivative": "A financial contract whose value is based on an underlying asset.",
+        "marketcap": "Total market value of a company's outstanding shares.",
+        "valuation": "The process of determining the current worth of a company.",
+        "index": "A measure of performance of a group of stocks in a market."
+    }
 }
 
 # ------------------ INIT SESSION STATE ------------------
 if "word" not in st.session_state:
     category = random.choice(list(categories.keys()))
-    word = random.choice(categories[category]).lower()
+    word = random.choice(list(categories[category].keys())).lower()
 
     st.session_state.word = word
     st.session_state.category = category
     st.session_state.guessed = []
     st.session_state.attempts = len(word) * 2
     st.session_state.game_over = False
+    st.session_state.feedback = None        # ← stores ("type", "message")
 
-
-word = st.session_state.word
-guessed = st.session_state.guessed
+word     = st.session_state.word
+guessed  = st.session_state.guessed
 attempts = st.session_state.attempts
+meaning  = categories[st.session_state.category][word]
 
 # ------------------ UI ------------------
 st.title("💰 Finance & Economics Hangman")
@@ -52,43 +152,69 @@ st.write(f"📚 Category: **{st.session_state.category.replace('_',' ').title()}
 display = " ".join([letter if letter in guessed else "_" for letter in word])
 st.subheader(display)
 
-st.write(f"❌ Attempts left: **{attempts}**")
+st.write(f"❌ Attempts left: **{st.session_state.attempts}**")
 st.write(f"📌 Guessed letters: {' '.join(guessed) if guessed else 'None'}")
 
+# ------------------ SHOW PERSISTENT FEEDBACK ------------------
+if st.session_state.feedback:
+    kind, msg = st.session_state.feedback
+    if kind == "error":
+        st.error(msg)
+    elif kind == "success":
+        st.success(msg)
+    elif kind == "info":
+        st.info(msg)
+    elif kind == "warning":
+        st.warning(msg)
+
 # ------------------ INPUT ------------------
-guess = st.text_input("Guess a letter").lower()
+if not st.session_state.game_over:
+    guess = st.text_input("Guess a letter", key="guess_input").strip().lower()
 
-if st.button("Submit Guess") and not st.session_state.game_over:
+    if st.button("Submit Guess"):
+        if guess == "":
+            st.session_state.feedback = ("warning", "Please enter a letter.")
 
-    if guess == "":
-        st.warning("Please enter a letter")
+        elif len(guess) != 1 or not guess.isalpha():
+            st.session_state.feedback = ("warning", "Enter ONLY one letter.")
 
-    elif len(guess) != 1 or not guess.isalpha():
-        st.warning("Enter ONLY one letter")
+        elif guess in guessed:
+            st.session_state.feedback = ("info", f"You already guessed '{guess}'.")
 
-    elif guess in guessed:
-        st.info("You already guessed that letter")
-
-    else:
-        st.session_state.guessed.append(guess)
-
-        if guess not in word:
-            st.session_state.attempts -= 1
-            st.error("Wrong guess!")
         else:
-            st.success("Good guess!")
+            st.session_state.guessed.append(guess)
 
-    # win condition
-    if all(letter in st.session_state.guessed for letter in word):
-        st.success(f"🎉 You won! The word was: {word}")
-        st.session_state.game_over = True
+            if guess not in word:
+                st.session_state.attempts -= 1
+                st.session_state.feedback = ("error", f"❌ Wrong! '{guess}' is not in the word. {st.session_state.attempts} attempts left.")
+            else:
+                st.session_state.feedback = ("success", f"✅ Nice! '{guess}' is in the word.")
 
-    # lose condition
-    if st.session_state.attempts <= 0:
-        st.error(f"💀 Game Over! The word was: {word}")
-        st.session_state.game_over = True
+            # Win condition
+            if all(letter in st.session_state.guessed for letter in word):
+                st.session_state.feedback = None
+                st.session_state.game_over = True
+                st.session_state.result = "win"
+
+            # Lose condition
+            elif st.session_state.attempts <= 0:
+                st.session_state.feedback = None
+                st.session_state.game_over = True
+                st.session_state.result = "lose"
+
+        st.rerun()
+
+# ------------------ GAME OVER SCREEN ------------------
+if st.session_state.game_over:
+    if st.session_state.get("result") == "win":
+        st.success(f"🎉 You won! The word was: **{word}**")
+    else:
+        st.error(f"💀 Game Over! The word was: **{word}**")
+
+    st.info(f"📖 **Meaning:** {meaning}")
 
 # ------------------ RESET ------------------
-if st.button("Restart Game"):
-    del st.session_state.word
+if st.button("🔄 Restart Game"):
+    for key in ["word", "category", "guessed", "attempts", "game_over", "feedback", "result"]:
+        st.session_state.pop(key, None)
     st.rerun()
